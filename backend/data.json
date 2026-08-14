@@ -1,0 +1,151 @@
+{
+  "residents": [
+    {
+      "id": 1,
+      "name": "Mahi Sah",
+      "room": "A-1"
+    },
+    {
+      "id": 2,
+      "name": "Ananya Singh",
+      "room": "A-2"
+    },
+    {
+      "id": 3,
+      "name": "Riya Verma",
+      "room": "B-3"
+    },
+    {
+      "id": 4,
+      "name": "Kavya",
+      "room": "B-4"
+    },
+    {
+      "id": 5,
+      "name": "Kanika",
+      "room": "C-301"
+    }
+  ],
+  "rooms": [
+    {
+      "number": "A-101",
+      "type": "Single",
+      "capacity": 1,
+      "status": "Occupied"
+    },
+    {
+      "number": "A-102",
+      "type": "Single",
+      "capacity": 1,
+      "status": "Occupied"
+    },
+    {
+      "number": "A-103",
+      "type": "Single",
+      "capacity": 1,
+      "status": "Available"
+    },
+    {
+      "number": "B-201",
+      "type": "Double Sharing",
+      "capacity": 2,
+      "status": "Occupied"
+    },
+    {
+      "number": "B-202",
+      "type": "Double Sharing",
+      "capacity": 2,
+      "status": "Occupied"
+    },
+    {
+      "number": "B-203",
+      "type": "Double Sharing",
+      "capacity": 2,
+      "status": "Available"
+    },
+    {
+      "number": "C-301",
+      "type": "Triple Sharing",
+      "capacity": 3,
+      "status": "Occupied"
+    },
+    {
+      "number": "C-302",
+      "type": "Triple Sharing",
+      "capacity": 3,
+      "status": "Available"
+    },
+    {
+      "number": "C-303",
+      "type": "Triple Sharing",
+      "capacity": 3,
+      "status": "Available"
+    }
+  ],
+  "complaints": [
+    
+   
+  ],
+  "notices": [
+    {
+      "id": 1,
+      "title": "Water Supply Maintenance",
+      "message": "Water supply may be interrupted between 10 AM and 12 PM for scheduled maintenance.",
+      "date": "14 August 2026"
+    },
+    {
+      "id": 2,
+      "title": "Monthly Rent Reminder",
+      "message": "Residents are requested to complete their monthly rent payment before the due date.",
+      "date": "12 August 2026"
+    },
+    {
+      "id": 3,
+      "title": "Common Area Cleanliness",
+      "message": "Please keep common areas clean and dispose of waste in the designated bins.",
+      "date": "10 August 2026"
+    }
+  ],
+  "payments": [
+    {
+      "id": 1,
+      "resident": "Mahi Sah",
+      "room": "A-1",
+      "amount": 8000,
+      "dueDate": "05 August 2026",
+      "status": "Paid"
+    },
+    {
+      "id": 2,
+      "resident": "Ananya Singh",
+      "room": "A-2",
+      "amount": 8000,
+      "dueDate": "05 August 2026",
+      "status": "Pending"
+    },
+    {
+      "id": 3,
+      "resident": "Riya Verma",
+      "room": "B-3",
+      "amount": 6500,
+      "dueDate": "05 August 2026",
+      "status": "Paid"
+    },
+    {
+      "id": 4,
+      "resident": "Kavya",
+      "room": "B-4",
+      "amount": 6500,
+      "dueDate": "05 August 2026",
+      "status": "Pending"
+    },
+    {
+      "id": 5,
+      "resident": "Kanika",
+      "room": "C-301",
+      "amount": 5500,
+      "dueDate": "05 August 2026",
+      "status": "Paid"
+    }
+  ]
+}

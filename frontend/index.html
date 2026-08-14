@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StayEase | PG Management</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            <span>Stay</span>Ease
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#rooms">Rooms</a>
+            <a href="#residents">Residents</a>
+            <a href="#payments">Payments</a>
+            <a href="#complaints">Complaints</a>
+            <a href="#notices">Notices</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <button class="nav-btn" onclick="scrollToComplaint()">
+            Report Issue
+        </button>
+
+    </header>
+
+
+    <main>
+
+        <!-- ================= HERO ================= -->
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <p class="small-title">
+                    SMART PG MANAGEMENT
+                </p>
+
+                <h1>
+                    Make your PG life
+                    <span>simpler.</span>
+                </h1>
+
+                <p class="hero-text">
+                    StayEase helps residents manage rooms,
+                    payments, complaints, notices and everyday
+                    PG services from one simple platform.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <button
+                        class="primary-btn"
+                        onclick="scrollToComplaint()">
+                        Report a Problem
+                    </button>
+
+                    <a
+                        href="#rooms"
+                        class="secondary-btn">
+                        Check Rooms
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-card">
+
+                <div class="card-top">
+
+                    <span>
+                        Today's Overview
+                    </span>
+
+                    <span class="status-dot"></span>
+
+                </div>
+
+                <div class="overview-number">
+
+                    <span id="availableHero">
+                        --
+                    </span>
+
+                    <small>
+                        rooms available
+                    </small>
+
+                </div>
+
+                <div class="mini-stats">
+
+                    <div>
+
+                        <strong id="complaintHero">
+                            --
+                        </strong>
+
+                        <span>
+                            Complaints
+                        </span>
+
+                    </div>
+
+                    <div>
+
+                        <strong id="residentHero">
+                            --
+                        </strong>
+
+                        <span>
+                            Residents
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= DASHBOARD ================= -->
+
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+
+                <p>AT A GLANCE</p>
+
+                <h2>
+                    Everything in one place
+                </h2>
+
+            </div>
+
+
+            <div class="dashboard-grid">
+
+                <div class="info-card">
+
+                    <div class="icon">🛏️</div>
+
+                    <h3>
+                        Available Rooms
+                    </h3>
+
+                    <strong id="availableRooms">
+                        --
+                    </strong>
+
+                    <p>
+                        Rooms currently available
+                    </p>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <div class="icon">👥</div>
+
+                    <h3>
+                        Residents
+                    </h3>
+
+                    <strong id="totalResidents">
+                        --
+                    </strong>
+
+                    <p>
+                        Registered residents
+                    </p>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <div class="icon">📝</div>
+
+                    <h3>
+                        Complaints
+                    </h3>
+
+                    <strong id="totalComplaints">
+                        --
+                    </strong>
+
+                    <p>
+                        Issues reported
+                    </p>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <div class="icon">💰</div>
+
+                    <h3>
+                        Pending Rent
+                    </h3>
+
+                    <strong id="dashboardPending">
+                        ₹0
+                    </strong>
+
+                    <p>
+                        Rent awaiting payment
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ROOMS ================= -->
+
+        <section
+            class="rooms-section"
+            id="rooms">
+
+            <div class="section-heading">
+
+                <p>
+                    ACCOMMODATION
+                </p>
+
+                <h2>
+                    Room availability
+                </h2>
+
+            </div>
+
+            <div
+                id="roomContainer"
+                class="room-grid">
+
+                <p class="loading">
+                    Loading rooms...
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= RESIDENTS ================= -->
+
+        <section
+            class="residents-section"
+            id="residents">
+
+            <div class="section-heading">
+
+                <p>
+                    RESIDENT MANAGEMENT
+                </p>
+
+                <h2>
+                    Our residents
+                </h2>
+
+            </div>
+
+            <div
+                id="residentContainer"
+                class="resident-grid">
+
+                <p class="loading">
+                    Loading residents...
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= PAYMENTS ================= -->
+
+        <section
+            class="payments-section"
+            id="payments">
+
+            <div class="section-heading">
+
+                <p>
+                    RENT MANAGEMENT
+                </p>
+
+                <h2>
+                    Rent & Payments
+                </h2>
+
+            </div>
+
+
+            <div class="payment-summary">
+
+                <div class="payment-summary-card">
+
+                    <span>💰</span>
+
+                    <p>
+                        Collected
+                    </p>
+
+                    <strong id="paidAmount">
+                        ₹0
+                    </strong>
+
+                </div>
+
+
+                <div class="payment-summary-card">
+
+                    <span>⏳</span>
+
+                    <p>
+                        Pending
+                    </p>
+
+                    <strong id="pendingAmount">
+                        ₹0
+                    </strong>
+
+                </div>
+
+
+                <div class="payment-summary-card">
+
+                    <span>👥</span>
+
+                    <p>
+                        Total Payments
+                    </p>
+
+                    <strong id="totalPayments">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="paymentContainer"
+                class="payment-list">
+
+                <p class="loading">
+                    Loading payments...
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= COMPLAINT ================= -->
+
+        <section
+            class="complaint-section"
+            id="complaints">
+
+            <div class="complaint-info">
+
+                <p class="small-title">
+                    RESIDENT SUPPORT
+                </p>
+
+                <h2>
+                    Something not working?
+                    <span>Tell us.</span>
+                </h2>
+
+                <p>
+                    Report maintenance problems,
+                    cleanliness issues, electrical
+                    problems or any other concern.
+                    Your complaint will be recorded
+                    by StayEase.
+                </p>
+
+                <div class="support-points">
+
+                    <div>
+                        ✓ Quick complaint submission
+                    </div>
+
+                    <div>
+                        ✓ Complaint tracking
+                    </div>
+
+                    <div>
+                        ✓ Direct management support
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="complaint-form-card">
+
+                <h3>
+                    Report a complaint
+                </h3>
+
+                <p class="form-subtitle">
+                    Fill in the details below.
+                </p>
+
+
+                <form id="complaintForm">
+
+                    <div class="input-row">
+
+                        <div class="input-group">
+
+                            <label for="name">
+                                Your Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="name"
+                                placeholder="Enter your name"
+                                required>
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label for="room">
+                                Room No.
+                            </label>
+
+                            <input
+                                type="text"
+                                id="room"
+                                placeholder="e.g. A-203"
+                                required>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="category">
+                            Category
+                        </label>
+
+                        <select
+                            id="category"
+                            required>
+
+                            <option value="">
+                                Select complaint type
+                            </option>
+
+                            <option value="Maintenance">
+                                Maintenance
+                            </option>
+
+                            <option value="Cleanliness">
+                                Cleanliness
+                            </option>
+
+                            <option value="Electricity">
+                                Electricity
+                            </option>
+
+                            <option value="Water">
+                                Water
+                            </option>
+
+                            <option value="Internet">
+                                Internet
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="complaint">
+                            Describe the problem
+                        </label>
+
+                        <textarea
+                            id="complaint"
+                            rows="5"
+                            placeholder="Tell us what happened..."
+                            required></textarea>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="primary-btn full-btn">
+
+                        Submit Complaint
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= RECENT COMPLAINTS ================= -->
+
+        <section class="complaint-list-section">
+
+            <div class="section-heading">
+
+                <p>
+                    TRACKING
+                </p>
+
+                <h2>
+                    Recent complaints
+                </h2>
+
+            </div>
+
+            <div
+                id="complaintList"
+                class="complaint-list">
+
+                <p class="loading">
+                    Loading complaints...
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= NOTICES ================= -->
+
+        <section
+            class="notice-section"
+            id="notices">
+
+            <div class="section-heading">
+
+                <p>
+                    UPDATES
+                </p>
+
+                <h2>
+                    Latest notices
+                </h2>
+
+            </div>
+
+            <div
+                id="noticeContainer"
+                class="notice-grid">
+
+                <p class="loading">
+                    Loading notices...
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= CONTACT ================= -->
+
+        <section
+            class="contact-section"
+            id="contact">
+
+            <div>
+
+                <p class="small-title">
+                    NEED HELP?
+                </p>
+
+                <h2>
+                    We're here for you.
+                </h2>
+
+                <p>
+                    For urgent issues or assistance,
+                    contact the PG management directly.
+                </p>
+
+            </div>
+
+
+            <div class="contact-box">
+
+              
+
+
+                <div>
+
+                    <span>✉️</span>
+
+                    <strong>
+                        Email
+                    </strong>
+
+                    <p>
+                        mahisah86@gmail.com.com
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <span>📍</span>
+
+                    <strong>
+                        Location
+                    </strong>
+
+                    <p>
+                        Dehradun, India
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div class="footer-logo">
+
+            <span>Stay</span>Ease
+
+        </div>
+
+        <p>
+            Making PG living easier,
+            safer and more organized.
+        </p>
+
+        <p class="copyright">
+            © 2026 StayEase.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
